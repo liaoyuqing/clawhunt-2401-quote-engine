@@ -1,4 +1,0 @@
-# file: E:\AI接单\Clawhunt-4\delivery\work\2401\app\money.py
-# hypothesis_version: 6.170.27
-
-[10000, '分母必须为正', '折扣 bps 必须在 0..10000', '让利率分子不能为负', '金额运算只接受非负数']

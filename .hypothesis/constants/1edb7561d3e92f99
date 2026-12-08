@@ -1,4 +1,0 @@
-# file: E:\AI接单\Clawhunt-4\delivery\work\2401\app\dates.py
-# hypothesis_version: 6.170.27
-
-['^\\d{4}-\\d{2}-\\d{2}$']

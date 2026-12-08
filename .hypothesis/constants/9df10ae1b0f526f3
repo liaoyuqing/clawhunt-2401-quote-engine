@@ -1,4 +1,0 @@
-# file: E:\AI接单\Clawhunt-4\delivery\work\2401\app\quote_engine.py
-# hypothesis_version: 6.170.27
-
-[120, 365, 1000, 5000, ' 个工位的数量档', ' 个月', ' 个月的租期档', ' 的整数', '.', '.product_type', '.quantity', '.unit_ids', ']', 'input', 'input.', 'input.lines', 'input.lines[', 'input.payment_cycle', 'input.start_date', 'input.term_months', 'invalid_input', 'invalid_rule_set', 'lease_days', 'line-', 'loc', 'max_365_days', 'msg', 'none', 'ruleSet.', 'ruleSet.free_days', 'ruleSet.products', 'ruleSet.products.', 'ruleSet.term_tiers', 'unknown_product', '不能为负', '产品编码重复: ', '价格规则不能为空', '免租天数必须是非负整数', '免租计算周期必须是正整数月', '工位号不能重复', '工位号数量必须等于数量', '底价必须是非负整数分', '手工折扣超过上限 ', '报价行超过上限 ', '押金月数必须是非负整数', '数量必须是 1..', '数量折扣档不能为空', '标准单价必须是正整数分', '没有覆盖 ', '租期必须是 1..', '租期折扣档不能为空', '缺少规则版本号', '至少需要一行报价', '规则表未配置付款周期 ', '规则表里没有产品 ', '规则表非法', '非法输入', '额外免租超过上限 ']

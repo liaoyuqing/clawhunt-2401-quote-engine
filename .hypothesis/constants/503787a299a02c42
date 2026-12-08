@@ -1,4 +1,0 @@
-# file: C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages\faker\providers\misc\__init__.py
-# hypothesis_version: 6.170.27
-
-[100, 128, 255, 256, 1000, 1024, 4095, 4096, 65535, 65536, 1000000000, 2051222400, 4294967295, 281474976710655, 122192928000000000, 4611686018427387903, '!@#$%^&*()_+', ',', '.*\\{\\{.*\\}\\}.*', ':', '<', '>', '@', 'ID', 'RGB', '^', '^@.*', '^[a-zA-Z0-9_-]*:\\w', 'bz2', 'bzip2', 'deflate', 'faker-csv', 'gz', 'gzip', 'image', 'left', 'lzma', 'max_value', 'middle', 'name', 'png', 'pyint', 'residency', 'right', 'w', 'w|', 'w|bz2', 'w|gz', 'w|xz', 'xml', 'xz', '{{address}}', '{{name}}', '|']
