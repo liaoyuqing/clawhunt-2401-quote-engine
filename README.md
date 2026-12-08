@@ -1,148 +1,108 @@
-# 会员空间报价计算引擎（compute_quote）
+# 会员空间平台 · 报价计算引擎（Python 3.11）
 
-会员空间租赁平台的报价计算内核：输入价格规则表与报价要素，输出标准月租、规则月租、成交月租、免租天数、日租、合同总额、首年金额、押金、让利率与底价校验结果。引擎是**纯函数**，是系统里唯一允许产生报价金额的代码；界面是一层 TDesign 风格的工作台，用来验证同一份计算口径。
-
-## 技术栈
-
-| 角色 | 选型 |
-| --- | --- |
-| 引擎 | TypeScript 5.7，无运行时依赖，整数分 + BigInt |
-| 工作台 | React 18 + TDesign React 1.19 + Vite 5.4 |
-| 测试 | vitest 2.1 + @testing-library/react 16 + fast-check 4.11 |
-| 辅助 | Playwright 1.65（截图取证）、openpyxl（Excel 核算表渲染） |
+给定价格规则表与一份报价输入，一次算出标准月租、规则月租、成交月租、免租天数、日租、合同总额、首年金额、押金、让利率与底价标记。计算层是纯函数：无 HTTP、无数据库、无模型调用，可被上层 FastAPI 服务直接 import 复用。
 
 ## 目录结构
 
 ```
-src/quote/           报价引擎：types / errors / money / dates / rules / computeQuote / index
-src/ui/              工作台：App、表单模型、金额格式化、样式
-tests/               7 个测试文件，共 52 个测试
-docs/calc-conventions.md   计算口径说明书
-docs/checks/         核算表（json / md / xlsx）与各项实测日志
-docs/screens/        工作台截图
-scripts/             引擎纯度扫描、Excel 核算表生成
+app/                    纯函数计算层
+  models.py             pydantic v2 入参与出参模型（金额一律整数分，extra="forbid"）
+  rules.py              默认规则表 QR-2026-07-A（产品、租期档、数量档、付款周期、免租、押金）
+  quote_engine.py       compute_quote：唯一计算入口（含全部校验与错误码）
+  money.py              整数取整：半入到分、bps 折扣、让利率向上取整
+  dates.py              ISO 日期解析与免租区间
+  errors.py             QuoteInputError（code / path / detail）
+tests/                  61 个测试（核算表、属性测试、首年金额、校验、扫描器）
+scripts/
+  scan_no_http.py       AC4：扫描 app/ 中的网络与 AI 调用痕迹
+  build_calc_xlsx.py    把 calc-table.json 排成 Excel（只排版，不做算术）
+docs/
+  calc-conventions.md   计算口径说明书（公式与代码一一对应）
+  checks/               核算表（md / json / xlsx）与实测日志
 ```
 
-## 安装与运行
+## 一、依赖与运行环境
 
-环境：Node 18 以上（本机实测 Node 26.13.1 / npm 11.20.0）。
+- Python 3.11+（实测 CPython 3.11.9，Windows 11；纯标准库 + pydantic，无平台相关代码）
+- `fastapi==0.165.2`：供上层 HTTP 服务层挂载；`app/` 与 `tests/` 都不导入它（见 docs/checks/scan-no-http.log）
+- `pydantic==2.14.4`、`pytest==8.4.2`、`hypothesis==6.170.27`
+- 版本在 requirements.txt 中精确锁定；仓库不提交 lockfile，`pip install -r requirements.txt` 即可复现同一组版本（实测日志 docs/checks/install.log）
 
-```bash
-npm install          # 依赖版本在 package.json 中精确锁定
-npm run dev          # 本地开发服务器
-npm run build        # 类型检查 + 生产构建到 dist/
-npm run preview      # 预览生产构建
-npm test             # vitest 全量测试（7 个文件 / 52 个测试）
-npm run typecheck    # tsc --noEmit
-npm run scan:no-http # 引擎纯度扫描：src/ 下不允许出现网络或模型调用
+安装：
+
+```
+python -m venv .venv
+.venv\Scripts\activate          # Windows PowerShell
+# source .venv/bin/activate     # macOS / Linux
+python -m pip install -r requirements.txt
 ```
 
-生成 Excel 核算表（需要 Python 3 与 openpyxl）：
+## 二、运行
 
-```bash
-python scripts/build_calc_xlsx.py
+引擎没有命令行入口，也没有常驻进程，按需 import 调用：
+
+```python
+from app.rules import DEFAULT_RULE_SET
+from app.quote_engine import compute_quote
+
+calc = compute_quote(DEFAULT_RULE_SET, {
+    "term_months": 12,
+    "payment_cycle": "annual",
+    "start_date": "2026-03-01",
+    "manual_discount_bps": 300,
+    "extra_free_days": 0,
+    "lines": [{"product_type": "open_desk", "quantity": 24}],
+})
+print(calc.deal_monthly_cents, calc.contract_total_cents, calc.first_year_amount_cents)
+# 2667888 30698991 30698991  ← 核算表 C01
 ```
 
-## 引擎用法
+`compute_quote` 同时接受 pydantic 模型与原始 dict；出参 `QuoteCalc` 把每个中间值都外露（折扣拆分、免租截断来源、行明细），便于对账与审计。
 
-```ts
-import { computeQuote, DEFAULT_RULE_SET } from './src/quote';
+## 三、测试
 
-const quote = computeQuote(DEFAULT_RULE_SET, {
-  lines: [{ productType: 'open_desk', quantity: 24 }],
-  termMonths: 12,
-  paymentCycle: 'annual',
-  startDate: '2026-03-01',
-  manualDiscountBps: 300,
-  extraFreeDays: 0
-});
-
-quote.standardMonthlyCents;  // 2880000  = 28,800.00 元
-quote.ruleMonthlyCents;      // 2750400  = 27,504.00 元
-quote.dealMonthlyCents;      // 2667888  = 26,667.88 元
-quote.contractTotalCents;    // 30698991 = 306,989.91 元
-quote.firstYearAmountCents;  // 30698991（租期 12 个月，等于合同总额）
-quote.depositCents;          // 5335776  = 53,357.76 元
-quote.concessionBps;         // 300 bps
+```
+python -m pytest -q              # 61 passed
+python scripts/scan_no_http.py   # 扫描 app/：7 个文件、0 命中、退出码 0
+python -m compileall app         # 语法与字节码检查，退出码 0
 ```
 
-以上即核算表 C01，`tests/calc-table.test.ts` 对每个字段逐分断言。
-
-返回结构（节选）：
-
-- `lines[]`：每行 `lineId / productType / quantity / standardMonthlyCents / ruleMonthlyCents / dealMonthlyCents / dealUnitPriceCents / floorPriceCents / belowFloor`
-- 合同级：`totalUnits / standardMonthlyCents / discount{termBps,paymentBps,quantityBps,totalBps,termTierMinMonths,quantityTierMinUnits} / ruleMonthlyCents / manualDiscountBps / dealMonthlyCents / freeDays / dailyRentCents / termMonths / contractTotalCents / ruleContractTotalCents / firstYearAmountCents / firstYearMonths / depositCents / concessionBps / belowFloor`
-- 溯源：`ruleVersionId / ruleEffectiveFrom / currency / inputSnapshot`
-
-## 规则表 QR-2026-07-A
-
-| 维度 | 取值 |
-| --- | --- |
-| 产品 | 开放工位 1,200.00 / 四人办公室 4,800.00 / 八人办公室 8,800.00 / 十二人套间 13,333.33 / 会议室包 600.00（元/月） |
-| 底价 | 840.00 / 3,360.00 / 6,160.00 / 9,333.31 / 420.00（元/月） |
-| 租期折扣 | 1 个月 0 / 6 个月 100 / 12 个月 200 / 24 个月 300 / 36 个月 400 bps |
-| 数量折扣 | 1 个 0 / 10 个 50 / 25 个 100 / 50 个 200 bps |
-| 付款调整 | 月付 0 / 季付 50 / 半年付 100 / 年付 200 bps |
-| 免租 | 每满 12 个月赠 15 天，规则赠送封顶 45 天 |
-| 押金 | 2 个月成交月租 |
-
-规则表是数据：换版本只需换 `RuleSet`，不需要改引擎代码。
-
-## 计算口径
-
-完整说明见 [docs/calc-conventions.md](docs/calc-conventions.md)，要点：
-
-1. 金额一律整数分；每步乘除在 BigInt 中完成，ROUND_HALF_UP 到分。
-2. 标准月租 → 规则月租（租期 + 付款 + 数量三档折扣）→ 成交月租（手工折扣），逐行取整后再求和，行明细之和恒等于合同级金额。
-3. 免租天数 = 规则赠送（封顶）+ 额外免租，再按「租期天数」与「365 天」双重截断，记录截断来源 `cappedBy`。
-4. 日租 = 成交月租 × 12 ÷ 365；合同总额 = 成交月租 × 租期 − 日租 × 生效免租，下限为 0。
-5. 首年金额 = 起租后前 12 个月应收；租期不超过 12 个月时等于合同总额，因此恒不大于合同总额。
-6. 让利率 = 1 − 合同总额 ÷ 规则合同总额，万分比向上取整；分母不含手工折扣与额外免租。
-7. 任一行成交单价低于产品底价即 `belowFloor = true`，只标记不拒绝。
-
-## 测试与实测证据
-
-| 证据 | 位置 |
-| --- | --- |
-| 全量测试输出（7 文件 / 52 测试，EXIT=0） | [docs/checks/test-output.log](docs/checks/test-output.log) |
-| 20 例核算表（机器可读） | [docs/checks/calc-table.json](docs/checks/calc-table.json) |
-| 20 例核算表（逐条算式） | [docs/checks/calc-table.md](docs/checks/calc-table.md) |
-| 20 例核算表（Excel） | [docs/checks/calc-table.xlsx](docs/checks/calc-table.xlsx) |
-| 类型检查 EXIT=0 | [docs/checks/typecheck.log](docs/checks/typecheck.log) |
-| 生产构建 EXIT=0 | [docs/checks/build.log](docs/checks/build.log) |
-| 引擎纯度扫描 11 个文件 0 命中 | [docs/checks/scan-no-http.log](docs/checks/scan-no-http.log) |
-| 干净副本 npm install EXIT=0 | [docs/checks/npm-install.log](docs/checks/npm-install.log) |
-| 工作台截图 | [docs/screens](docs/screens) |
-
-四类 AC 对应的测试：
-
-| AC | 测试文件 | 覆盖点 |
+| 测试文件 | 用例数 | 覆盖内容 |
 | --- | --- | --- |
-| 1. 20 个手算用例逐分一致 | `tests/calc-table.test.ts`（21 个）、`tests/calc-table-doc.test.ts`（3 个） | JSON 期望值逐字段断言；Markdown 汇总表逐格解析回读，防止表格与测试脱节 |
-| 2. 1000 个随机样例属性 | `tests/property.test.ts`（3 个） | 金额非负且为整数、可重复复算、让利率随手工折扣单调不减、首年金额不超过合同总额 |
-| 3. 租期 6 个月首年等于合同总额 | `tests/term6.test.ts`（6 个） | 4 种付款周期 + 顶格折扣 + 免租截断 + 核算表 C02 |
-| 4. 引擎无网络与 AI 调用 | `tests/purity.test.ts`（3 个） | src/ 全量扫描 0 命中；反向对照样本必须被命中，证明扫描不是空跑 |
+| tests/test_calc_table.py | 22 | 20 个手算用例逐字段核对 18 列；用例编号连续；输入快照 |
+| tests/test_calc_table_doc.py | 3 | 解析 docs/checks/calc-table.md 汇总表，逐格与引擎、JSON 比对 |
+| tests/test_properties.py | 5 | hypothesis 1000 例：金额非负且自洽、让利率对 manual_discount_bps 单调不减、首年 ≤ 合同总额、确定性 |
+| tests/test_first_year.py | 7 | 租期 6 个月时首年 = 合同总额（四种付款周期 + 5000 bps 顶格 + 额外免租 60 天）；12 个月相等、13 个月不等 |
+| tests/test_validation.py | 20 | 错误码与路径、数量/租期/折扣/免租边界、365 天与租期截断、零合同金额、dict 入口 |
+| tests/test_scan_no_http.py | 4 | 扫描器在 app/ 0 命中、在反向对照样本上必须命中 |
 
-属性测试固定种子 20261208、`numRuns: 1000`，失败可复现；测试同时断言计数器确实跑满 1000 次。
+属性测试固定 `max_examples=1000`、`derandomize=True`，同一提交每次重跑得到同一组样例。
 
-## 工作台截图
+## 四、证据
 
-![默认输入下的工作台](docs/screens/dashboard-default.png)
+| 文件 | 内容 |
+| --- | --- |
+| docs/checks/calc-table.md | 20 个用例的汇总表与逐条算式（手算过程） |
+| docs/checks/calc-table.json | 同一份数据的机器可读版（测试直接读它逐字段比对） |
+| docs/checks/calc-table.xlsx | 同一份数据的 Excel 版，供财务复核 |
+| docs/checks/install.log | 干净虚拟环境安装 requirements.txt 的输出 |
+| docs/checks/pytest.log | 全量测试输出 |
+| docs/checks/scan-no-http.log | app/ 扫描结果（0 命中） |
+| docs/checks/compileall.log | compileall 输出 |
+| docs/checks/grep-no-http.log | `git grep -nE "requests|httpx|urllib|fetch|axios" -- app` 无命中的证据 |
+| docs/checks/ac-evidence.log | 每条验收标准一行：判据命令、实测值、证据文件 |
 
-![租期改为 6 个月后首年金额等于合同总额](docs/screens/dashboard-term-6.png)
+## 五、设计要点
 
-![成交单价跌破底价时的审批提示](docs/screens/dashboard-below-floor.png)
+- 金额全程整数分：所有乘除都在整数上做「半入到分」（`(2·n + d) // (2·d)`），不出现浮点误差，也不依赖 Decimal 上下文。
+- 逐行取整再求和：行明细之和恒等于合同级金额，对账不会差 1 分。
+- 规则表与引擎分离：换价格只换规则表（带版本号与生效日），不改代码；出参回显 `rule_version_id` 与 `input_snapshot`，落库后可复算。
+- 免租天数三重上限：规则赠送封顶、租期天数、合同 365 天；触顶时记录 `capped_by`，让「为什么只有 30 天」可解释。
+- 校验前置、错误可定位：越界或拼错字段一律抛 `QuoteInputError`，带 `code` 与 `input.lines[0].quantity` 这类路径，不返回半成品。
 
-## 设计取舍与边界
+## 六、已知边界
 
-- **先取整再求和**：每行独立半入到分，保证对账时行明细之和与合同级金额完全一致；代价是与「先用高精度小数求和再取整」可能相差几分钱，口径以本文为准。
-- **免租截断优先级**：租期不足一年时以租期天数为准；两个上限同时触顶时以 365 天合同上限为准（`max_365_days`）。
-- **让利率分母**：刻意不含手工折扣与额外免租，用来衡量规则本身的让利；因此额外免租也可能让让利率变高。
-- **不做自动拒绝**：跌破底价只置位 `belowFloor`，审批流由上层决定。
-- **不读时钟**：起租日由输入给出，日期运算只用 UTC 纯日期，保证同一输入在任何时区、任何机器上结果相同。
-- **输入越界直接报错**：抛 `QuoteInputError`，不返回半成品金额。
-- **不提交 lockfile**：`package.json` 里所有依赖都是精确版本（无范围符），安装结果可复现；lockfile 会把镜像侧的完整性哈希固化进公开仓库，故不提交。
-
-## 数据声明
-
-仓库内的产品、价格、机构编码（如 `org-demo-001`）与截图中的全部数值均为虚构演示数据，不含任何客户信息或真实个人信息。
+- 合同总额对 `manual_discount_bps` 不做严格单调保证：免租抵扣按「日租 = 成交月租 × 12 / 365 半入到分」再乘天数，日租取整会让合同总额在折扣每 +1 bps 时上下 1～2 分。让利率与成交月租本身单调不减/不增（属性测试覆盖）。
+- 免租一律从起租日起连续计算，不支持把免租拆成多段或指定到某个中间月份。
+- 规则表只支持「单一租期档 + 单一数量档」的线性叠加折扣，不支持阶梯累进或按行独立议价。
+- 币种字段随规则表固定为 CNY，跨境多币种不在本单范围。

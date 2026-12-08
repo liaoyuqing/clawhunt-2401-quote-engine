@@ -1,0 +1,7 @@
+# Quote engine (pure functions in app/). Versions below are the tested combination, pinned exactly.
+# fastapi is consumed by the upper HTTP service layer only; app/ and tests/ never import it
+# (proof: python scripts/scan_no_http.py scans app/ for network and AI markers).
+fastapi==0.165.2
+pydantic==2.14.4
+pytest==8.4.2
+hypothesis==6.170.27

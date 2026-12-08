@@ -1,2 +1,8 @@
-=== git grep -nE "fetch|axios|http" -- src ===
+$ git grep -nE "requests|httpx|urllib|fetch|axios" -- app
+(无输出)
 EXIT=1
+
+# 退出码说明：git grep 无匹配时退出码为 1；有匹配才是 0 并逐行列出 文件:行号:内容。
+# 同一判据还有两道机器检查：
+#   python scripts/scan_no_http.py         -> 扫描 app/ 7 个文件 0 命中，EXIT=0（见 scan-no-http.log）
+#   python -m pytest tests/test_scan_no_http.py -q -> 4 passed（含反向对照样本必须被命中）

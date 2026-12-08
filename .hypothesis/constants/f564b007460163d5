@@ -1,0 +1,4 @@
+# file: C:\Users\Administrator\AppData\Roaming\Python\Python311\site-packages\faker\typing.py
+# hypothesis_version: 6.170.27
+
+['CVC', 'CardType', 'Country', 'CreditCard', 'DateParseType', 'F', 'HueType', 'M', 'OrderedDictType', 'SeedType', 'SexLiteral', 'X']

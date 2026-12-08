@@ -1,0 +1,9 @@
+[project]
+name = "clawhunt-2401-quote-engine"
+version = "1.0.0"
+description = "会员空间平台报价计算引擎：纯函数 compute_quote（Python 3.11 + pydantic v2）"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

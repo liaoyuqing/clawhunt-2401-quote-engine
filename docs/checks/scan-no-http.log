@@ -1,16 +1,4 @@
-=== npm run scan:no-http ===
-扫描目录: src
-文件数: 11
-  - src/quote/computeQuote.ts
-  - src/quote/dates.ts
-  - src/quote/errors.ts
-  - src/quote/index.ts
-  - src/quote/money.ts
-  - src/quote/rules.ts
-  - src/quote/types.ts
-  - src/ui/App.tsx
-  - src/ui/format.ts
-  - src/ui/main.tsx
-  - src/ui/quoteForm.ts
-命中: 0
-EXIT=0
+扫描目录：app
+扫描文件：7
+命中：0
+模式数：10

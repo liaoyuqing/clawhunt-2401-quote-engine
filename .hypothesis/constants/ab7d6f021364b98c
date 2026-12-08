@@ -1,0 +1,4 @@
+# file: E:\AI接单\Clawhunt-4\delivery\work\2401\app\errors.py
+# hypothesis_version: 6.170.27
+
+['invalid_input', 'invalid_rule_set', 'unknown_product']
