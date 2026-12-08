@@ -1,0 +1,28 @@
+# 2401 报价计算引擎 · AC 实测记录
+# 环境：Windows 11 · Node 22.20.7 · npm 10.9.2 · vitest 2.1.9 · fast-check 4.11.0
+# 实测方式：把仓库复制到无 node_modules、无 lockfile 的空目录，从 npm install 开始逐条执行
+
+AC1 20 个手算用例与核算表逐分一致（测试通过）
+  判据：npm test -- tests/calc-table.test.ts tests/calc-table-doc.test.ts  （在仓库根目录执行）
+  判据说明：calc-table.test.ts 逐字段断言 20 个用例（21 条测试），数据源 docs/checks/calc-table.json；calc-table-doc.test.ts 解析 docs/checks/calc-table.md 汇总表 18 列 × 20 行逐格回读比对（3 条测试）
+  实测：20/20 例逐字段一致（标准月租/规则月租/成交月租/免租天数/日租/合同总额/首年金额/押金/让利率/低于底价/每行成交单价），Test Files 7 passed (7) / Tests 52 passed (52)，EXIT=0
+  证据：docs/checks/test-output.log、docs/checks/calc-table.md、docs/checks/calc-table.json、docs/checks/calc-table.xlsx
+
+AC2 属性测试 1000 个随机样例下成立：金额非负、让利率随 manual_discount_bps 单调不减、首年金额不超过合同总额
+  判据：npm test -- tests/property.test.ts  （fast-check numRuns: 1000, seed: 20261208）
+  实测：3 条属性各跑满 1000 例（测试内断言 result.numRuns === 1000）全部通过——金额非负且为整数、让利率随 manual_discount_bps 单调不减且成交月租单调不增、首年金额 ≤ 合同总额、免租天数 ≤ 365，EXIT=0
+  证据：docs/checks/test-output.log、tests/property.test.ts
+
+AC3 租期 6 个月时首年金额等于合同总额（测试用例）
+  判据：npm test -- tests/term6.test.ts tests/ui.test.tsx
+  实测：月付/季付/半年付/年付四种付款周期各 1 例 + 手工折扣顶格 5000 bps 1 例 + 额外免租 60 天 1 例，共 6 条，均满足 firstYearAmountCents === contractTotalCents 且 firstYearMonths === 6；C02（6 个月·季付·8 工位）5,673,600 = 5,673,600；界面层同为 21,454,848 = 21,454,848（年付·26 工位·手工 300 bps），EXIT=0
+  证据：docs/checks/test-output.log、docs/checks/calc-table.md（C02）、docs/screens/dashboard-term-6.png
+
+AC4 引擎代码中没有任何 HTTP 或 AI 调用（附 grep 检查结果）
+  判据：git grep -nE "fetch|axios|http" -- src  以及  npm run scan:no-http（node scripts/scan-no-http.mjs src）
+  实测：git grep 无任何输出、EXIT=1（git grep 语义：无匹配）；扫描器扫 src/ 全部 11 个文件、命中 0、EXIT=0；同一扫描器对含有 fetch 的反向对照样本 tests/fixtures/reverse-control-network-sample.txt 命中 1，证明扫描不是空跑
+  证据：docs/checks/grep-no-http.log、docs/checks/scan-no-http.log、scripts/scan-no-http.mjs
+
+补充实测（非 AC，供复核）：
+  npm install 干净副本 EXIT=0（added 193 packages）；npm run typecheck EXIT=0；npm run build EXIT=0（3902 modules, dist 403.32 kB js / 131.17 kB css）；npm test 全量 7 文件 52 条 EXIT=0
+  证据：docs/checks/npm-install.log、docs/checks/typecheck.log、docs/checks/build.log、docs/checks/test-output.log
