@@ -1,0 +1,7 @@
+反向对照样本：下面这段代码故意包含网络调用，用来证明扫描器不是空跑。
+它不参与任何计算，也不被引擎引用。
+
+export async function loadRemoteQuote(url: string) {
+  const response = await fetch(url);
+  return response.json();
+}

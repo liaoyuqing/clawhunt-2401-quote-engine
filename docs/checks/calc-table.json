@@ -1,0 +1,1022 @@
+{
+  "ruleSet": "QR-2026-07-A",
+  "conventions": "docs/calc-conventions.md",
+  "cases": [
+    {
+      "id": "C01",
+      "title": "12 个月 · 年付 · 24 个开放工位 · 手工折扣 300 bps",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "annual",
+        "startDate": "2026-03-01",
+        "manualDiscountBps": 300,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 24
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 2880000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 200,
+          "quantityBps": 50,
+          "totalBps": 450
+        },
+        "ruleMonthlyCents": 2750400,
+        "dealMonthlyCents": 2667888,
+        "ruleContractTotalCents": 31648440,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 87711,
+        "contractTotalCents": 30698991,
+        "firstYearAmountCents": 30698991,
+        "depositCents": 5335776,
+        "concessionBps": 300,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 111162,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "title": "6 个月 · 季付 · 8 个开放工位（AC3 租期 6 个月）",
+      "input": {
+        "termMonths": 6,
+        "paymentCycle": "quarterly",
+        "startDate": "2026-04-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 8
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 960000,
+        "discount": {
+          "termBps": 100,
+          "paymentBps": 50,
+          "quantityBps": 0,
+          "totalBps": 150
+        },
+        "ruleMonthlyCents": 945600,
+        "dealMonthlyCents": 945600,
+        "ruleContractTotalCents": 5673600,
+        "freeDays": {
+          "ruleGiftRawDays": 0,
+          "ruleGiftDays": 0,
+          "effectiveFreeDays": 0,
+          "cappedBy": "none",
+          "leaseDays": 182
+        },
+        "dailyRentCents": 31088,
+        "contractTotalCents": 5673600,
+        "firstYearAmountCents": 5673600,
+        "depositCents": 1891200,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 118200,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "title": "3 个月 · 月付 · 3 个开放工位（未达 6 个月档）",
+      "input": {
+        "termMonths": 3,
+        "paymentCycle": "monthly",
+        "startDate": "2026-05-15",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 3
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 360000,
+        "discount": {
+          "termBps": 0,
+          "paymentBps": 0,
+          "quantityBps": 0,
+          "totalBps": 0
+        },
+        "ruleMonthlyCents": 360000,
+        "dealMonthlyCents": 360000,
+        "ruleContractTotalCents": 1080000,
+        "freeDays": {
+          "ruleGiftRawDays": 0,
+          "ruleGiftDays": 0,
+          "effectiveFreeDays": 0,
+          "cappedBy": "none",
+          "leaseDays": 91
+        },
+        "dailyRentCents": 11836,
+        "contractTotalCents": 1080000,
+        "firstYearAmountCents": 1080000,
+        "depositCents": 720000,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 120000,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "title": "24 个月 · 年付 · 12 间四人办公室 · 手工 200 bps",
+      "input": {
+        "termMonths": 24,
+        "paymentCycle": "annual",
+        "startDate": "2026-01-01",
+        "manualDiscountBps": 200,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "private_office_4",
+            "quantity": 12
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 5760000,
+        "discount": {
+          "termBps": 300,
+          "paymentBps": 200,
+          "quantityBps": 50,
+          "totalBps": 550
+        },
+        "ruleMonthlyCents": 5443200,
+        "dealMonthlyCents": 5334336,
+        "ruleContractTotalCents": 125268150,
+        "freeDays": {
+          "ruleGiftRawDays": 30,
+          "ruleGiftDays": 30,
+          "effectiveFreeDays": 30,
+          "cappedBy": "none",
+          "leaseDays": 730
+        },
+        "dailyRentCents": 175375,
+        "contractTotalCents": 122762814,
+        "firstYearAmountCents": 58750782,
+        "depositCents": 10668672,
+        "concessionBps": 200,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 444528,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "title": "36 个月 · 半年付 · 50 工位 + 10 间四人办公室（700 bps）",
+      "input": {
+        "termMonths": 36,
+        "paymentCycle": "semiannual",
+        "startDate": "2026-02-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 50
+          },
+          {
+            "productType": "private_office_4",
+            "quantity": 10
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 10800000,
+        "discount": {
+          "termBps": 400,
+          "paymentBps": 100,
+          "quantityBps": 200,
+          "totalBps": 700
+        },
+        "ruleMonthlyCents": 10044000,
+        "dealMonthlyCents": 10044000,
+        "ruleContractTotalCents": 346724370,
+        "freeDays": {
+          "ruleGiftRawDays": 45,
+          "ruleGiftDays": 45,
+          "effectiveFreeDays": 45,
+          "cappedBy": "none",
+          "leaseDays": 1095
+        },
+        "dailyRentCents": 330214,
+        "contractTotalCents": 346724370,
+        "firstYearAmountCents": 105668370,
+        "depositCents": 20088000,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 111600,
+            "belowFloor": false
+          },
+          {
+            "lineId": "line-2",
+            "dealUnitPriceCents": 446400,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "title": "48 个月 · 年付 · 2 间十二人套间（规则赠送封顶 45 天）",
+      "input": {
+        "termMonths": 48,
+        "paymentCycle": "annual",
+        "startDate": "2026-06-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "suite_12",
+            "quantity": 2
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 2666666,
+        "discount": {
+          "termBps": 400,
+          "paymentBps": 200,
+          "quantityBps": 0,
+          "totalBps": 600
+        },
+        "ruleMonthlyCents": 2506666,
+        "dealMonthlyCents": 2506666,
+        "ruleContractTotalCents": 116611473,
+        "freeDays": {
+          "ruleGiftRawDays": 60,
+          "ruleGiftDays": 45,
+          "effectiveFreeDays": 45,
+          "cappedBy": "none",
+          "leaseDays": 1460
+        },
+        "dailyRentCents": 82411,
+        "contractTotalCents": 116611473,
+        "firstYearAmountCents": 26371497,
+        "depositCents": 5013332,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 1253333,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "title": "1 个月 · 月付 · 4 个开放工位 · 额外免租 60 天（被租期天数截断）",
+      "input": {
+        "termMonths": 1,
+        "paymentCycle": "monthly",
+        "startDate": "2026-07-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 60,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 4
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 480000,
+        "discount": {
+          "termBps": 0,
+          "paymentBps": 0,
+          "quantityBps": 0,
+          "totalBps": 0
+        },
+        "ruleMonthlyCents": 480000,
+        "dealMonthlyCents": 480000,
+        "ruleContractTotalCents": 480000,
+        "freeDays": {
+          "ruleGiftRawDays": 0,
+          "ruleGiftDays": 0,
+          "effectiveFreeDays": 30,
+          "cappedBy": "lease_days",
+          "leaseDays": 30
+        },
+        "dailyRentCents": 15781,
+        "contractTotalCents": 6570,
+        "firstYearAmountCents": 6570,
+        "depositCents": 960000,
+        "concessionBps": 9864,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 120000,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "title": "13 个月 · 年付 · 100 个开放工位（长租首年 < 合同总额）",
+      "input": {
+        "termMonths": 13,
+        "paymentCycle": "annual",
+        "startDate": "2026-01-15",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 100
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 12000000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 200,
+          "quantityBps": 200,
+          "totalBps": 600
+        },
+        "ruleMonthlyCents": 11280000,
+        "dealMonthlyCents": 11280000,
+        "ruleContractTotalCents": 141077265,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 395
+        },
+        "dailyRentCents": 370849,
+        "contractTotalCents": 141077265,
+        "firstYearAmountCents": 129797265,
+        "depositCents": 22560000,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 112800,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "title": "12 个月 · 季付 · 6 工位 + 3 会议室包 · 手工 150 bps · 额外 5 天",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "quarterly",
+        "startDate": "2026-03-16",
+        "manualDiscountBps": 150,
+        "extraFreeDays": 5,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 6
+          },
+          {
+            "productType": "meeting_room_pack",
+            "quantity": 3
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 900000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 50,
+          "quantityBps": 0,
+          "totalBps": 250
+        },
+        "ruleMonthlyCents": 877500,
+        "dealMonthlyCents": 864338,
+        "ruleContractTotalCents": 10097265,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 20,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 28417,
+        "contractTotalCents": 9803716,
+        "firstYearAmountCents": 9803716,
+        "depositCents": 1728676,
+        "concessionBps": 291,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 115245,
+            "belowFloor": false
+          },
+          {
+            "lineId": "line-2",
+            "dealUnitPriceCents": 57623,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "title": "12 个月 · 月付 · 10 工位 · 手工 3000 bps（成交单价跌破底价）",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "monthly",
+        "startDate": "2026-08-01",
+        "manualDiscountBps": 3000,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 10
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 1200000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 0,
+          "quantityBps": 50,
+          "totalBps": 250
+        },
+        "ruleMonthlyCents": 1170000,
+        "dealMonthlyCents": 819000,
+        "ruleContractTotalCents": 13463010,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 26926,
+        "contractTotalCents": 9424110,
+        "firstYearAmountCents": 9424110,
+        "depositCents": 1638000,
+        "concessionBps": 3000,
+        "belowFloor": true,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 81900,
+            "belowFloor": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "title": "12 个月 · 年付 · 25 工位（数量档 25 分界）",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "annual",
+        "startDate": "2026-09-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 25
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 3000000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 200,
+          "quantityBps": 100,
+          "totalBps": 500
+        },
+        "ruleMonthlyCents": 2850000,
+        "dealMonthlyCents": 2850000,
+        "ruleContractTotalCents": 32794515,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 93699,
+        "contractTotalCents": 32794515,
+        "firstYearAmountCents": 32794515,
+        "depositCents": 5700000,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 114000,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C12",
+      "title": "12 个月 · 月付 · 9 工位（差 1 个未进 10 工位档）",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "monthly",
+        "startDate": "2026-09-10",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 9
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 1080000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 0,
+          "quantityBps": 0,
+          "totalBps": 200
+        },
+        "ruleMonthlyCents": 1058400,
+        "dealMonthlyCents": 1058400,
+        "ruleContractTotalCents": 12178845,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 34797,
+        "contractTotalCents": 12178845,
+        "firstYearAmountCents": 12178845,
+        "depositCents": 2116800,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 117600,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C13",
+      "title": "24 个月 · 年付 · 4 间八人办公室 + 45 会议室包（49 工位档）",
+      "input": {
+        "termMonths": 24,
+        "paymentCycle": "annual",
+        "startDate": "2026-02-15",
+        "manualDiscountBps": 250,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "private_office_8",
+            "quantity": 4
+          },
+          {
+            "productType": "meeting_room_pack",
+            "quantity": 45
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 6220000,
+        "discount": {
+          "termBps": 300,
+          "paymentBps": 200,
+          "quantityBps": 100,
+          "totalBps": 600
+        },
+        "ruleMonthlyCents": 5846800,
+        "dealMonthlyCents": 5700630,
+        "ruleContractTotalCents": 134556480,
+        "freeDays": {
+          "ruleGiftRawDays": 30,
+          "ruleGiftDays": 30,
+          "effectiveFreeDays": 30,
+          "cappedBy": "none",
+          "leaseDays": 730
+        },
+        "dailyRentCents": 187418,
+        "contractTotalCents": 131192580,
+        "firstYearAmountCents": 62785020,
+        "depositCents": 11401260,
+        "concessionBps": 250,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 806520,
+            "belowFloor": false
+          },
+          {
+            "lineId": "line-2",
+            "dealUnitPriceCents": 54990,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C14",
+      "title": "6 个月 · 月付 · 1 个会议室包（小额、无免租）",
+      "input": {
+        "termMonths": 6,
+        "paymentCycle": "monthly",
+        "startDate": "2026-10-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "meeting_room_pack",
+            "quantity": 1
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 60000,
+        "discount": {
+          "termBps": 100,
+          "paymentBps": 0,
+          "quantityBps": 0,
+          "totalBps": 100
+        },
+        "ruleMonthlyCents": 59400,
+        "dealMonthlyCents": 59400,
+        "ruleContractTotalCents": 356400,
+        "freeDays": {
+          "ruleGiftRawDays": 0,
+          "ruleGiftDays": 0,
+          "effectiveFreeDays": 0,
+          "cappedBy": "none",
+          "leaseDays": 182
+        },
+        "dailyRentCents": 1953,
+        "contractTotalCents": 356400,
+        "firstYearAmountCents": 356400,
+        "depositCents": 118800,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 59400,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C15",
+      "title": "18 个月 · 半年付 · 1 间十二人套间 · 手工 500 bps（末位取整）",
+      "input": {
+        "termMonths": 18,
+        "paymentCycle": "semiannual",
+        "startDate": "2026-04-20",
+        "manualDiscountBps": 500,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "suite_12",
+            "quantity": 1
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 1333333,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 100,
+          "quantityBps": 0,
+          "totalBps": 300
+        },
+        "ruleMonthlyCents": 1293333,
+        "dealMonthlyCents": 1228666,
+        "ruleContractTotalCents": 22642179,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 547
+        },
+        "dailyRentCents": 40394,
+        "contractTotalCents": 21510078,
+        "firstYearAmountCents": 14138082,
+        "depositCents": 2457332,
+        "concessionBps": 500,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 1228666,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C16",
+      "title": "24 个月 · 季付 · 2 间八人办公室 · 手工 1000 bps · 额外 10 天",
+      "input": {
+        "termMonths": 24,
+        "paymentCycle": "quarterly",
+        "startDate": "2026-05-01",
+        "manualDiscountBps": 1000,
+        "extraFreeDays": 10,
+        "lines": [
+          {
+            "productType": "private_office_8",
+            "quantity": 2
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 1760000,
+        "discount": {
+          "termBps": 300,
+          "paymentBps": 50,
+          "quantityBps": 0,
+          "totalBps": 350
+        },
+        "ruleMonthlyCents": 1698400,
+        "dealMonthlyCents": 1528560,
+        "ruleContractTotalCents": 39086460,
+        "freeDays": {
+          "ruleGiftRawDays": 30,
+          "ruleGiftDays": 30,
+          "effectiveFreeDays": 40,
+          "cappedBy": "none",
+          "leaseDays": 730
+        },
+        "dailyRentCents": 50254,
+        "contractTotalCents": 34675280,
+        "firstYearAmountCents": 16332560,
+        "depositCents": 3057120,
+        "concessionBps": 1129,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 764280,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C17",
+      "title": "12 个月 · 年付 · 50 工位（数量档 50 分界）",
+      "input": {
+        "termMonths": 12,
+        "paymentCycle": "annual",
+        "startDate": "2026-11-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 50
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 6000000,
+        "discount": {
+          "termBps": 200,
+          "paymentBps": 200,
+          "quantityBps": 200,
+          "totalBps": 600
+        },
+        "ruleMonthlyCents": 5640000,
+        "dealMonthlyCents": 5640000,
+        "ruleContractTotalCents": 64898625,
+        "freeDays": {
+          "ruleGiftRawDays": 15,
+          "ruleGiftDays": 15,
+          "effectiveFreeDays": 15,
+          "cappedBy": "none",
+          "leaseDays": 365
+        },
+        "dailyRentCents": 185425,
+        "contractTotalCents": 64898625,
+        "firstYearAmountCents": 64898625,
+        "depositCents": 11280000,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 112800,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C18",
+      "title": "36 个月 · 年付 · 3 间十二人套间 + 20 工位 · 手工 1200 bps",
+      "input": {
+        "termMonths": 36,
+        "paymentCycle": "annual",
+        "startDate": "2026-07-15",
+        "manualDiscountBps": 1200,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "suite_12",
+            "quantity": 3
+          },
+          {
+            "productType": "open_desk",
+            "quantity": 20
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 6399999,
+        "discount": {
+          "termBps": 400,
+          "paymentBps": 200,
+          "quantityBps": 50,
+          "totalBps": 650
+        },
+        "ruleMonthlyCents": 5983999,
+        "dealMonthlyCents": 5265919,
+        "ruleContractTotalCents": 206570934,
+        "freeDays": {
+          "ruleGiftRawDays": 45,
+          "ruleGiftDays": 45,
+          "effectiveFreeDays": 45,
+          "cappedBy": "none",
+          "leaseDays": 1095
+        },
+        "dailyRentCents": 173126,
+        "contractTotalCents": 181782414,
+        "firstYearAmountCents": 55400358,
+        "depositCents": 10531838,
+        "concessionBps": 1201,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 1097066,
+            "belowFloor": false
+          },
+          {
+            "lineId": "line-2",
+            "dealUnitPriceCents": 98736,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C19",
+      "title": "9 个月 · 月付 · 5 工位 · 手工 250 bps（6 个月档）",
+      "input": {
+        "termMonths": 9,
+        "paymentCycle": "monthly",
+        "startDate": "2026-12-01",
+        "manualDiscountBps": 250,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 5
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 600000,
+        "discount": {
+          "termBps": 100,
+          "paymentBps": 0,
+          "quantityBps": 0,
+          "totalBps": 100
+        },
+        "ruleMonthlyCents": 594000,
+        "dealMonthlyCents": 579150,
+        "ruleContractTotalCents": 5346000,
+        "freeDays": {
+          "ruleGiftRawDays": 0,
+          "ruleGiftDays": 0,
+          "effectiveFreeDays": 0,
+          "cappedBy": "none",
+          "leaseDays": 273
+        },
+        "dailyRentCents": 19041,
+        "contractTotalCents": 5212350,
+        "firstYearAmountCents": 5212350,
+        "depositCents": 1158300,
+        "concessionBps": 250,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 115830,
+            "belowFloor": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "C20",
+      "title": "60 个月 · 年付 · 12 工位（规则赠送 75 天封顶 45 天）",
+      "input": {
+        "termMonths": 60,
+        "paymentCycle": "annual",
+        "startDate": "2026-03-01",
+        "manualDiscountBps": 0,
+        "extraFreeDays": 0,
+        "lines": [
+          {
+            "productType": "open_desk",
+            "quantity": 12
+          }
+        ]
+      },
+      "expect": {
+        "standardMonthlyCents": 1440000,
+        "discount": {
+          "termBps": 400,
+          "paymentBps": 200,
+          "quantityBps": 50,
+          "totalBps": 650
+        },
+        "ruleMonthlyCents": 1346400,
+        "dealMonthlyCents": 1346400,
+        "ruleContractTotalCents": 78792075,
+        "freeDays": {
+          "ruleGiftRawDays": 75,
+          "ruleGiftDays": 45,
+          "effectiveFreeDays": 45,
+          "cappedBy": "none",
+          "leaseDays": 1825
+        },
+        "dailyRentCents": 44265,
+        "contractTotalCents": 78792075,
+        "firstYearAmountCents": 14164875,
+        "depositCents": 2692800,
+        "concessionBps": 0,
+        "belowFloor": false,
+        "lines": [
+          {
+            "lineId": "line-1",
+            "dealUnitPriceCents": 112200,
+            "belowFloor": false
+          }
+        ]
+      }
+    }
+  ]
+}

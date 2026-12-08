@@ -1,0 +1,15 @@
+node_modules/
+dist/
+# 依赖版本在 package.json 中精确锁定；不提交 lockfile，避免把镜像侧的完整性哈希固化进公开仓库
+package-lock.json
+.vite/
+coverage/
+*.local
+.DS_Store
+# 交付工作文件（不进公开仓库）
+REQUIREMENT.md
+problem-detail.json
+REVIEW.md
+assets.json
+session-id.txt
+tools/
